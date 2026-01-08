@@ -2,9 +2,18 @@
 #define GRAPH_HPP
 
 
-class Graph {
+#include <iostream>
+#include <iostream>
+#include <fstream>
 
-	
+
+
+class Graph {
+private:
+
+public:
+	Graph();
+
 };
 
 

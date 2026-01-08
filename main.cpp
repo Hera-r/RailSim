@@ -23,7 +23,6 @@ typedef struct	s_sommet
 
 int main() {
 
-
 	t_sommet n1, n2, n3;
 
 	n1.id = 0;
@@ -64,5 +63,23 @@ int main() {
 - Parsing
 - Une fois que le parsing est fait, on creer tous les Nodes (Villes ou Rails)
 - Apres on rajoute chaque voisin (edge des sommets)
+
+*/
+
+
+/* NOTE
+
+[CityA ------------------------------------------------------ RailNodeA]
+			longueur rail = 15
+			vitesse max sur cette rail = 250
+
+			le poid du train en ton = 80
+			friction du train = 0.05
+			force accelleration du train = 356.0
+			max freinage = 30.0
+
+
+			Temps =   Distance / Vitesse
+​
 
 */

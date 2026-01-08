@@ -25,14 +25,14 @@ public:
 	void setName(const std::string& _name) { name = _name; }
 	const std::string& getName() const { return name; }
 
-
-	void AddEge(Edge* _edge) {
+	void addEge(Edge* _edge) {
 		if (!_edge) return ;
 		edgeList.push_back(_edge);
 	}
-
 
 };
 
 
 #endif
+
+
