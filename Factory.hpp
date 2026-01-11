@@ -10,10 +10,8 @@
 
 class Factory {
 private:
-	std::string fileName;
 
 public:
-	Factory(const std::string& _fileName);
 };
 
 
