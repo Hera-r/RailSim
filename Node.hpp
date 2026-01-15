@@ -10,28 +10,27 @@
 
 class Node {
 private:
-	static int 			_ID
-	int					id;
-	std::string			name;
-	std::vector<Edge*>  edgeList;
-	Train* 				train;
+	static int 			nextId_;
+	int					id_;
+	std::string			name_;
+	std::vector<Edge*>  edgeList_;
+	Train* 				train_;
 
 public:
-	Node(const std::string& _name);
+	Node(const std::string& name_);
 	~Node();
 
-	int getID() const { return id; }
-	void setTrainID(int _tId) { trainID = _tId; }
-	void setName(const std::string& _name) { name = _name; }
-	const std::string& getName() const { return name; }
+	int getID() const { return id_; }
+	void setTrain(Train* train) { train_ = train; }
+	void setName(const std::string& name) { name_ = name; }
+	const std::string& getName() const { return name_; }
 
-	void addEge(Edge* _edge) {
-		if (!_edge) return ;
-		edgeList.push_back(_edge);
+	void addEge(Edge* edge) {
+		if (!edge) return ;
+		edgeList_.push_back(edge);
 	}
 
 };
-
 
 #endif
 

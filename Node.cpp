@@ -1,10 +1,10 @@
 #include "Node.hpp"
 
 
-int Node::_ID = 0;
+int Node::nextId_ = 0;
 
 
-Node::Node(const std::string& _name) : id(_ID++), name(_name), train(0) {}
+Node::Node(const std::string& name) : id_(nextId_++), name_(name), train_(0) {}
 
 
 Node::~Node() {}
