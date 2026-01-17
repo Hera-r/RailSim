@@ -7,33 +7,40 @@
 
 
 class Train {
-private:
-	std::string name;
-	double		weight;
-	double		frictionCoefficient;
-	double		maxAccelerationForce;
-	double		maxBrakeForce;
-	Node*		_departureStation;
-	Node*		_arrivalStation;
-	int			departureHour;
-	int			stopDurationMinutes;
-
 public:
-	Train();
+	Train(const std::string& name,
+		double weight,
+		double frictionCoefficient,
+		double maxAccelerationForce,
+		double maxBrakeForce,
+		Node* departureStation,
+		Node* arrivalStation,
+		int departureHour);
 	~Train();
-	
-	const std::string& getName() const { return name; }
-	
-	double getWeight() { return weight; }
-	double getFrictionCoefficient() { return frictionCoefficient; }
-	double getMaxAccelerationForce() { return maxAccelerationForce; }
-	double getMaxBrakeForce() { return maxBrakeForce; }
 
-	const std::string& getNameDepartureStation() const { return _departureStation->getName(); }
-	const std::string& getNameArrivalStation() const { return _arrivalStation->getName(); }
+	const std::string& getName() const { return name_; }
 
-	int getDepartureHour() { return departureHour; }
-	int getStopDurationMinutes() { return stopDurationMinutes; }
+	double getWeight() const { return weight_; }
+	double getFrictionCoefficient() const { return frictionCoefficient_; }
+	double getMaxAccelerationForce() const { return maxAccelerationForce_; }
+	double getMaxBrakeForce() const { return maxBrakeForce_; }
+
+	const std::string& getNameDepartureStation() const { return departureStation_->getName(); }
+	const std::string& getNameArrivalStation() const { return arrivalStation_->getName(); }
+
+	int getDepartureHour() const { return departureHour_; }
+	int getStopDurationMinutes() const { return stopDurationMinutes_; }
+
+private:
+	std::string name_;
+	double      weight_;
+	double      frictionCoefficient_;
+	double      maxAccelerationForce_;
+	double      maxBrakeForce_;
+	Node*       departureStation_;
+	Node*       arrivalStation_;
+	int         departureHour_;
+	int         stopDurationMinutes_;
 
 };
 
