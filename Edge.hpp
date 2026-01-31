@@ -10,7 +10,7 @@ private:
 	float 		limit_speed;
 
 public:
-	Edge(int _idVoisin, float _lenghtKm, float _limit_speed) 
+	Edge(int _idVoisin, float _lenghtKm, float _limit_speed)
 	: idVoisin(_idVoisin), lenghtKm(_lenghtKm), limit_speed(_limit_speed) {}
 	~Edge() {}
 

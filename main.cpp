@@ -108,7 +108,7 @@ static bool train_composition(std::vector<std::string>& cityName) {
 	std::string filename = "train_composition.txt";
 	std::string line;
 	std::ifstream myfile(filename);
-	
+
 	if (!myfile.is_open()) {
 		std::cout << "failed to open " << filename << '\n';
 		return false;
