@@ -4,7 +4,10 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <set>
+
+#include "GraphFactory.hpp"
+#include "NodeList.hpp"
+
 
 
 static bool lexRailNetwork(std::vector<std::string>& cityName) {
@@ -190,6 +193,43 @@ int main() {
 
 	if (!train_composition(noDouble))
 		return 1;
+
+	std::string filename = "railnetwork.txt";
+	std::string line;
+	std::ifstream myfile(filename);
+	std::string word;
+
+	if (!myfile.is_open()) {
+		std::cout << "failed to open " << filename << '\n';
+		return false;
+	}
+	else
+	{
+		while(getline(myfile, line)) {
+			if (line.empty()) continue;
+
+			std::string TYPE;
+			std::istringstream iss(line);
+			iss >> TYPE;
+
+			if (TYPE == "Node") {
+				std::string name;
+				iss >> name;
+				NodeList::getInstance().addNode(GraphFactory::createNode(name));
+			}
+			else if (TYPE = "Rail") {
+				std::string point, sommet;
+				float lengthKm, limit_speed;
+				iss >> point >> sommet >> lengthKm >> limit_speed;
+
+				Node*  tmp = NodeList::getInstance().findNodeName(point);
+				Node* neighbor = NodeList::getInstance().findNodeName(sommet);
+				if (!tmp) || (!neighbor) return 1;
+				tmp->addEge(GraphFactory::createEdge(neighbor, lengthKm, limit_speed));
+			}
+		}
+	}
+
 
 
 	t_sommet n1, n2, n3;

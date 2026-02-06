@@ -25,11 +25,11 @@ public:
 						node_.push_back(node);
 		}
 
-		Node* findCourse(Node* node) {
+		Node* findNode(Node* node) {
 				return findInList(node_, node);
 		}
 
-		Node* findCourseByName(std::string& name) {
+		Node* findNodeName(std::string& name) {
 				return findByName(node_, name);
 		}
 };
