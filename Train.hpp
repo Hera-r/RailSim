@@ -2,10 +2,10 @@
 #define TRAIN_HPP
 
 #include <iostream>
-
 #include "Node.hpp"
 
 
+class Node;
 class Train {
 public:
 	Train(const std::string& name,
@@ -13,9 +13,10 @@ public:
 		double frictionCoefficient,
 		double maxAccelerationForce,
 		double maxBrakeForce,
-		Node* departureStation,
+		Node* departureStation_,
 		Node* arrivalStation,
 		int departureHour);
+
 	~Train();
 
 	const std::string& getName() const { return name_; }
@@ -25,7 +26,7 @@ public:
 	double getMaxAccelerationForce() const { return maxAccelerationForce_; }
 	double getMaxBrakeForce() const { return maxBrakeForce_; }
 
-	const std::string& getNameDepartureStation() const { return departureStation_->getName(); }
+	const std::string& getNameDepartureStation() const { return  departureStation_->getName(); }
 	const std::string& getNameArrivalStation() const { return arrivalStation_->getName(); }
 
 	int getDepartureHour() const { return departureHour_; }
@@ -41,7 +42,6 @@ private:
 	Node*       arrivalStation_;
 	int         departureHour_;
 	int         stopDurationMinutes_;
-
 };
 
 #endif

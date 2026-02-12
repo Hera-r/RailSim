@@ -7,7 +7,7 @@
 
 #include "Edge.hpp"
 
-
+class Train;
 class Node {
 public:
 	Node(const std::string& name_);
@@ -23,6 +23,7 @@ public:
 		if (!edge) return ;
 		edgeList_.push_back(edge);
 	}
+	std::vector<Edge*> getAllEdges() { return edgeList_; }
 
 private:
 	static int 			nextId_;

@@ -161,30 +161,26 @@ static bool train_composition(std::vector<std::string>& cityName) {
 }
 
 
-typedef struct	s_edge 
-{
-	int			idVoisin;
-	float 		km;
-	float 		limit_speed;
-} 				t_edge;
+// typedef struct	s_edge 
+// {
+// 	int			idVoisin;
+// 	float 		km;
+// 	float 		limit_speed;
+// } 				t_edge;
 
 
-typedef struct	s_sommet 
-{
-	int					id;
-	std::string			trainName;
-	std::string			name;
-	std::vector<t_edge>	voisin;
-} 					t_sommet;
+// typedef struct	s_sommet 
+// {
+// 	int					id;
+// 	std::string			trainName;
+// 	std::string			name;
+// 	std::vector<t_edge>	voisin;
+// } 					t_sommet;
 
 
 int main() {
 
 	// std::string tmp = "CityA RailNodeA 15.0 250.0";
-	// if (checkLineValid(tmp))
-	// 	std::cout << "valid" << "\n";
-	// else
-	// 	std::cout << "not valid" << "\n";
 
 	std::vector<std::string> noDouble;
 
@@ -193,7 +189,7 @@ int main() {
 
 	if (!train_composition(noDouble))
 		return 1;
-
+	noDouble.clear();
 	std::string filename = "railnetwork.txt";
 	std::string line;
 	std::ifstream myfile(filename);
@@ -201,7 +197,7 @@ int main() {
 
 	if (!myfile.is_open()) {
 		std::cout << "failed to open " << filename << '\n';
-		return false;
+		return 1;
 	}
 	else
 	{
@@ -217,48 +213,56 @@ int main() {
 				iss >> name;
 				NodeList::getInstance().addNode(GraphFactory::createNode(name));
 			}
-			else if (TYPE = "Rail") {
-				std::string point, sommet;
+			else if (TYPE == "Rail") {
+				std::string startNode, endNode;
 				float lengthKm, limit_speed;
-				iss >> point >> sommet >> lengthKm >> limit_speed;
+				iss >> startNode >> endNode >> lengthKm >> limit_speed;
 
-				Node*  tmp = NodeList::getInstance().findNodeName(point);
-				Node* neighbor = NodeList::getInstance().findNodeName(sommet);
-				if (!tmp) || (!neighbor) return 1;
+				Node*  tmp = NodeList::getInstance().findNodeName(startNode);
+				Node* neighbor = NodeList::getInstance().findNodeName(endNode);
+				if (!tmp || !neighbor) return 1;
 				tmp->addEge(GraphFactory::createEdge(neighbor, lengthKm, limit_speed));
 			}
 		}
 	}
 
+	std::vector<Node*> tab = NodeList::getInstance().allNodes();
+	for (size_t i = 0; i < tab.size(); i++) {
+		std::vector<Edge*> edges = tab[i]->getAllEdges();
+		std::cout << "Sommet: " << tab[i]->getName() << "\n";
+
+		for (size_t j = 0; j < edges.size(); j++) {
+			std::cout << edges[j]->getNeighbor()->getName() << "\n";
+		}
+	}
+
+	// t_sommet n1, n2, n3;
+
+	// n1.id = 0;
+	// n1.name = "CityA";
+	// n1.trainName = "T-leo";
+
+	// n2.id = 1;
+	// n2.name = "RailNodeA";
+	// n2.trainName = "T-Go";
+
+	// n3.id = 2;
+	// n3.name = "RailNodeF";
+	// n3.trainName = "T-No";
+
+	// t_edge e1, e2, e3;
+
+	// e1.idVoisin = n2.id;
+	// e1.km = 15.0;
+	// e1.limit_speed = 250.0;
+
+	// e2.idVoisin = n3.id;
+	// e2.km = 6.0;
+	// e2.limit_speed = 150.0;
 
 
-	t_sommet n1, n2, n3;
-
-	n1.id = 0;
-	n1.name = "CityA";
-	n1.trainName = "T-leo";
-
-	n2.id = 1;
-	n2.name = "RailNodeA";
-	n2.trainName = "T-Go";
-
-	n3.id = 2;
-	n3.name = "RailNodeF";
-	n3.trainName = "T-No";
-
-	t_edge e1, e2, e3;
-
-	e1.idVoisin = n2.id;
-	e1.km = 15.0;
-	e1.limit_speed = 250.0;
-
-	e2.idVoisin = n3.id;
-	e2.km = 6.0;
-	e2.limit_speed = 150.0;
-
-
-	n1.voisin.push_back(e1);
-	n1.voisin.push_back(e2);
+	// n1.voisin.push_back(e1);
+	// n1.voisin.push_back(e2);
 
 
 	return 0;

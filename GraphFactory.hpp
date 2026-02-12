@@ -5,17 +5,17 @@
 #include <iostream>
 
 #include "Node.hpp"
-#include "Edge.hpp"
 
 
+class Edge;
 class GraphFactory {
 public:
 	static Node* createNode(const std::string& name) {
 		return new Node(name);
 	}
 
-	static Edge* createEdge(int idVoisin, float lengthKm, float limit_speed) {
-		return new Edge(idVoisin, lengthKm, limit_speed);
+	static Edge* createEdge(Node* node, float lengthKm, float limit_speed) {
+		return new Edge(node, lengthKm, limit_speed);
 	}
 };
 

@@ -23,3 +23,6 @@ T* findByName(std::vector<T*>& list, const std::string& name) {
         }
         return 0;
 }
+
+
+#endif

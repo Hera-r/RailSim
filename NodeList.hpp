@@ -32,6 +32,7 @@ public:
 		Node* findNodeName(std::string& name) {
 				return findByName(node_, name);
 		}
+		std::vector<Node*> allNodes() { return node_; }
 };
 
 #endif
