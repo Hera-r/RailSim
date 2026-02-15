@@ -2,7 +2,7 @@ SRCS = main.cpp Node.cpp Train.cpp
 OBJS = ${SRCS:.cpp=.o}
 CXX = c++
 RM = rm -f
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXXFLAGS = -Wall -Wextra -Werror -std=c++11
 NAME  = simulation
 
 ${NAME}: ${OBJS}
