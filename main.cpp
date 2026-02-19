@@ -9,7 +9,6 @@
 #include "NodeList.hpp"
 
 
-
 static bool lexRailNetwork(std::vector<std::string>& cityName) {
 	std::string filename = "railnetwork.txt";
 	std::string line;
@@ -22,7 +21,7 @@ static bool lexRailNetwork(std::vector<std::string>& cityName) {
 	}
 	else
 	{
-		int numLine = 0;
+		int numLine = 0; 
 		while (getline(myfile, line)) {	
 			numLine++;
 			if (line.empty()) continue;
@@ -161,22 +160,6 @@ static bool train_composition(std::vector<std::string>& cityName) {
 }
 
 
-// typedef struct	s_edge 
-// {
-// 	int			idVoisin;
-// 	float 		km;
-// 	float 		limit_speed;
-// } 				t_edge;
-
-
-// typedef struct	s_sommet 
-// {
-// 	int					id;
-// 	std::string			trainName;
-// 	std::string			name;
-// 	std::vector<t_edge>	voisin;
-// } 					t_sommet;
-
 
 int main() {
 
@@ -222,9 +205,11 @@ int main() {
 				Node* neighbor = NodeList::getInstance().findNodeName(endNode);
 				if (!tmp || !neighbor) return 1;
 				tmp->addEge(GraphFactory::createEdge(neighbor, lengthKm, limit_speed));
+				neighbor->addEge(GraphFactory::createEdge(tmp, lengthKm, limit_speed));
 			}
 		}
 	}
+
 
 	std::vector<Node*> tab = NodeList::getInstance().allNodes();
 	for (size_t i = 0; i < tab.size(); i++) {
@@ -291,6 +276,29 @@ int main() {
 
 
 			Temps =   Distance / Vitesse
-​
-
 */
+
+// Node CityA
+// Node CityB
+// Node CityC
+// Node RailNodeA
+// Node RailNodeB
+// Node RailNodeC
+// Node RailNodeD
+// Node RailNodeE
+// Node RailNodeF
+// Node RailNodeG
+// Rail CityA RailNodeA 15.0 250.0
+// Rail RailNodeA RailNodeB 20.0 250.0
+// Rail RailNodeB RailNodeC 13.0 175.0
+// Rail RailNodeC CityB 5.0 150.0
+// Rail CityB RailNodeD 7.0 150.0
+// Rail RailNodeD RailNodeE 12.0 200.0
+// Rail RailNodeE CityC 6.0 150.0
+// Rail CityA RailNodeF 6.0 150.0
+// Rail RailNodeF RailNodeG 17.0 250.0
+// Rail RailNodeG CityC 17.0 250.0
+// Rail RailNodeA RailNodeD 23.02 250.0
+// Rail RailNodeA RailNodeE 19.0 250.0
+// Rail RailNodeA RailNodeG 6.7 150.0
+// Rail RailNodeB RailNodeD 20.24 225.0
