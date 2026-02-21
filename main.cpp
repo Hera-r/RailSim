@@ -4,6 +4,12 @@
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <limits>
+#include <unordered_map>
+#include <queue>
+#include <functional>
+
+
 
 #include "GraphFactory.hpp"
 #include "NodeList.hpp"
@@ -160,19 +166,7 @@ static bool train_composition(std::vector<std::string>& cityName) {
 }
 
 
-
-int main() {
-
-	// std::string tmp = "CityA RailNodeA 15.0 250.0";
-
-	std::vector<std::string> noDouble;
-
-	if (!lexRailNetwork(noDouble))
-		return 1;
-
-	if (!train_composition(noDouble))
-		return 1;
-	noDouble.clear();
+static void	loadRailNetworkFromFile() {
 	std::string filename = "railnetwork.txt";
 	std::string line;
 	std::ifstream myfile(filename);
@@ -180,7 +174,7 @@ int main() {
 
 	if (!myfile.is_open()) {
 		std::cout << "failed to open " << filename << '\n';
-		return 1;
+		return ;
 	}
 	else
 	{
@@ -203,51 +197,109 @@ int main() {
 
 				Node*  tmp = NodeList::getInstance().findNodeName(startNode);
 				Node* neighbor = NodeList::getInstance().findNodeName(endNode);
-				if (!tmp || !neighbor) return 1;
+				if (!tmp || !neighbor) return ;
 				tmp->addEge(GraphFactory::createEdge(neighbor, lengthKm, limit_speed));
 				neighbor->addEge(GraphFactory::createEdge(tmp, lengthKm, limit_speed));
 			}
 		}
 	}
+}
 
+void	init_dist_to_int_max() {
+	// Initialisation distance de tous les Node a INT_MAX
+	int max_int = std::numeric_limits<int>::max();
+	std::unordered_map<std::string, double> distance;
+	std::unordered_map<std::string, std::string> prev;
 
-	std::vector<Node*> tab = NodeList::getInstance().allNodes();
-	for (size_t i = 0; i < tab.size(); i++) {
-		std::vector<Edge*> edges = tab[i]->getAllEdges();
-		std::cout << "Sommet: " << tab[i]->getName() << "\n";
+	std::string dep = "CityA";
+	for (auto el : NodeList::getInstance().allNodes()) {
+		if (el->getName() != dep) // tous les cityA(dep) seront remplacer par la variable type Node, de Depart du Train
+		distance.emplace(el->getName(), max_int);
+	}
+	distance.emplace(dep, 0);
+	for (const auto& pair : distance) {
+		std::cout << pair.first << " → " << pair.second << " km\n";
+	}
 
-		for (size_t j = 0; j < edges.size(); j++) {
-			std::cout << edges[j]->getNeighbor()->getName() << "\n";
+		std::cout << "--------------------------------------------------\n\n";
+
+	using PQItem = std::pair<double, Node*>;
+	std::priority_queue<PQItem, std::vector<PQItem>, std::greater<PQItem>> Q;
+
+	Node*  startNode = NodeList::getInstance().findNodeName(dep);
+	Q.push({0.0, startNode});
+
+	while (!Q.empty()) {
+		double dist = Q.top().first;
+		Node* current = Q.top().second;
+		Q.pop();
+
+		if (dist > distance[current->getName()])
+			continue;
+
+		if (current->getName() == "CityB")
+			break;
+
+		for (auto el : current->getAllEdges()) {
+			Node* neighbor = el->getNeighbor();
+			double newDist = dist + el->getLenghtKM();
+
+			if (newDist < distance[neighbor->getName()]) {
+				distance[neighbor->getName()] = newDist;
+				prev[neighbor->getName()] = current->getName();
+				Q.push({newDist, neighbor});
+			}
 		}
 	}
 
-	// t_sommet n1, n2, n3;
+for (std::unordered_map<std::string, double>::const_iterator it = distance.begin();
+	it != distance.end(); ++it)
+{
+const std::string& key = it->first;
+double dist = it->second;
 
-	// n1.id = 0;
-	// n1.name = "CityA";
-	// n1.trainName = "T-leo";
+std::unordered_map<std::string, std::string>::const_iterator itPrev = prev.find(key);
+std::string previous;
+if (itPrev != prev.end()) {
+	previous = itPrev->second;
+} else {
+	previous = "None";
+}
 
-	// n2.id = 1;
-	// n2.name = "RailNodeA";
-	// n2.trainName = "T-Go";
-
-	// n3.id = 2;
-	// n3.name = "RailNodeF";
-	// n3.trainName = "T-No";
-
-	// t_edge e1, e2, e3;
-
-	// e1.idVoisin = n2.id;
-	// e1.km = 15.0;
-	// e1.limit_speed = 250.0;
-
-	// e2.idVoisin = n3.id;
-	// e2.km = 6.0;
-	// e2.limit_speed = 150.0;
+std::cout << key
+			<< " | distance: " << dist
+			<< " | prev: " << previous
+			<< std::endl;
+}
 
 
-	// n1.voisin.push_back(e1);
-	// n1.voisin.push_back(e2);
+
+}
+
+
+
+
+
+int main() {
+
+	std::vector<std::string> noDouble;
+
+	if (!lexRailNetwork(noDouble))
+		return 1;
+	if (!train_composition(noDouble))
+		return 1;
+	noDouble.clear();
+
+
+	loadRailNetworkFromFile();
+	// -------------------------------------------------- LOGIQUE ALGO ICI ---------------------------------------------------------
+
+	std::cout << "--------------------------------------------------\n";
+
+
+	init_dist_to_int_max();
+
+
 
 
 	return 0;
@@ -256,9 +308,7 @@ int main() {
 
 /* TO DO
 
-- Parsing
-- Une fois que le parsing est fait, on creer tous les Nodes (Villes ou Rails)
-- Apres on rajoute chaque voisin (edge des sommets)
+
 
 */
 
@@ -277,6 +327,11 @@ int main() {
 
 			Temps =   Distance / Vitesse
 */
+
+// TrainAB 80 0.05 356.0 30.0 CityA CityB 14h10 00h10
+// TrainAC 60 0.05 412.0 40.0 CityA CityC 14h20 00h10
+// TrainBA 40 0.05 356.0 30.0 CityA CityB 14h24 00h10
+
 
 // Node CityA
 // Node CityB
